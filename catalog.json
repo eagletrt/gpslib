@@ -1,0 +1,1335 @@
+{
+  "format": 1,
+  "proto": "gps.proto",
+  "pack": "GpsPack",
+  "timestamp": {
+    "name": "timestamp",
+    "unit": "us"
+  },
+  "antennas": [
+    {
+      "name": "ANTENNA_MAIN",
+      "category": "GpsMain"
+    },
+    {
+      "name": "ANTENNA_HEADING",
+      "category": "GpsHeading"
+    }
+  ],
+  "messages": [
+    {
+      "name": "GGA",
+      "proto": "GGA",
+      "pack_field": "gga",
+      "source": "NMEA",
+      "description": "Fix data (NMEA GGA)",
+      "fields": [
+        {
+          "name": "time",
+          "standard_name": "{antenna}_Gga_time_U",
+          "type": "bytes",
+          "unit": "U",
+          "description": "UTC time as hhmmss.ss text"
+        },
+        {
+          "name": "latitude",
+          "standard_name": "{antenna}_Gga_latitude_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Latitude, converted from ddmm.mmmm"
+        },
+        {
+          "name": "north_south",
+          "standard_name": "{antenna}_Gga_northSouth_U",
+          "type": "string",
+          "unit": "U",
+          "description": "N or S"
+        },
+        {
+          "name": "longitude",
+          "standard_name": "{antenna}_Gga_longitude_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Longitude, converted from dddmm.mmmm"
+        },
+        {
+          "name": "east_ovest",
+          "standard_name": "{antenna}_Gga_eastWest_U",
+          "type": "string",
+          "unit": "U",
+          "description": "E or W"
+        },
+        {
+          "name": "fix",
+          "standard_name": "{antenna}_Gga_fix_U",
+          "type": "uint64",
+          "unit": "U",
+          "description": "Fix quality indicator"
+        },
+        {
+          "name": "fix_state",
+          "standard_name": "{antenna}_Gga_fixState_enum",
+          "type": "enum",
+          "unit": "enum",
+          "description": "Label of fix, added by gps_proto_deserialize",
+          "enum": [
+            {
+              "value": 0,
+              "label": "FIX NOT AVAILABLE OR INVALID"
+            },
+            {
+              "value": 1,
+              "label": "Standard GPS (2D/3D)"
+            },
+            {
+              "value": 2,
+              "label": "DIFFERENTIAL GPS"
+            },
+            {
+              "value": 3,
+              "label": "RTK Fixed"
+            },
+            {
+              "value": 4,
+              "label": "RTK Float"
+            },
+            {
+              "value": 5,
+              "label": "DEAD RECKONING MODE FIX VALID"
+            }
+          ]
+        },
+        {
+          "name": "satellites",
+          "standard_name": "{antenna}_Gga_satellites_U",
+          "type": "uint64",
+          "unit": "U",
+          "description": "Satellites used"
+        },
+        {
+          "name": "horizontal_diluition_precision",
+          "standard_name": "{antenna}_Gga_horizontalDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Horizontal dilution of precision"
+        },
+        {
+          "name": "altitude",
+          "standard_name": "{antenna}_Gga_altitude_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Altitude above mean sea level"
+        },
+        {
+          "name": "age_of_correction",
+          "standard_name": "{antenna}_Gga_ageOfCorrection_s",
+          "type": "double",
+          "unit": "s",
+          "description": "Age of the differential corrections"
+        }
+      ]
+    },
+    {
+      "name": "VTG",
+      "proto": "VTG",
+      "pack_field": "vtg",
+      "source": "NMEA",
+      "description": "Course and speed over ground (NMEA VTG)",
+      "fields": [
+        {
+          "name": "course_over_ground_degrees",
+          "standard_name": "{antenna}_Vtg_courseOverGround_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Course over ground, true north"
+        },
+        {
+          "name": "course_over_ground_degrees_magnetic",
+          "standard_name": "{antenna}_Vtg_courseOverGroundMagnetic_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Course over ground, magnetic north"
+        },
+        {
+          "name": "speed_kmh",
+          "standard_name": "{antenna}_Vtg_speed_kmh",
+          "type": "double",
+          "unit": "km/h",
+          "description": "Speed over ground"
+        }
+      ]
+    },
+    {
+      "name": "GSA",
+      "proto": "GSA",
+      "pack_field": "gsa",
+      "source": "NMEA",
+      "description": "DOP and active satellites (NMEA GSA)",
+      "fields": [
+        {
+          "name": "mode",
+          "standard_name": "{antenna}_Gsa_mode_U",
+          "type": "string",
+          "unit": "U",
+          "description": "M manual or A automatic 2D/3D"
+        },
+        {
+          "name": "position_diluition_precision",
+          "standard_name": "{antenna}_Gsa_positionDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Position dilution of precision"
+        },
+        {
+          "name": "horizontal_diluition_precision",
+          "standard_name": "{antenna}_Gsa_horizontalDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Horizontal dilution of precision"
+        },
+        {
+          "name": "vertical_diluition_precision",
+          "standard_name": "{antenna}_Gsa_verticalDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Vertical dilution of precision"
+        }
+      ]
+    },
+    {
+      "name": "DOP",
+      "proto": "NAV_DOP",
+      "pack_field": "dop",
+      "source": "UBX",
+      "description": "Dilution of precision (UBX-NAV-DOP)",
+      "fields": [
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Dop_iTOW_ms",
+          "type": "uint64",
+          "unit": "ms",
+          "description": "GPS time of week",
+          "raw": {
+            "byte": 0,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "gDOP",
+          "standard_name": "{antenna}_Dop_gDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Geometric DOP",
+          "raw": {
+            "byte": 4,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "pDOP",
+          "standard_name": "{antenna}_Dop_pDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Position DOP",
+          "raw": {
+            "byte": 6,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "tDOP",
+          "standard_name": "{antenna}_Dop_tDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Time DOP",
+          "raw": {
+            "byte": 8,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "vDOP",
+          "standard_name": "{antenna}_Dop_vDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Vertical DOP",
+          "raw": {
+            "byte": 10,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "hDOP",
+          "standard_name": "{antenna}_Dop_hDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Horizontal DOP",
+          "raw": {
+            "byte": 12,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "nDOP",
+          "standard_name": "{antenna}_Dop_nDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Northing DOP",
+          "raw": {
+            "byte": 14,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "eDOP",
+          "standard_name": "{antenna}_Dop_eDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Easting DOP",
+          "raw": {
+            "byte": 16,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "name": "PVT",
+      "proto": "NAV_PVT",
+      "pack_field": "pvt",
+      "source": "UBX",
+      "description": "Position, velocity and time solution (UBX-NAV-PVT)",
+      "fields": [
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Pvt_iTOW_ms",
+          "type": "uint32",
+          "unit": "ms",
+          "description": "GPS time of week",
+          "raw": {
+            "byte": 0,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "year",
+          "standard_name": "{antenna}_Pvt_year_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "UTC year",
+          "raw": {
+            "byte": 4,
+            "type": "uint16_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "month",
+          "standard_name": "{antenna}_Pvt_month_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "UTC month, 1..12",
+          "raw": {
+            "byte": 6,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "day",
+          "standard_name": "{antenna}_Pvt_day_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "UTC day of month, 1..31",
+          "raw": {
+            "byte": 7,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "hour",
+          "standard_name": "{antenna}_Pvt_hour_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "UTC hour, 0..23",
+          "raw": {
+            "byte": 8,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "min",
+          "standard_name": "{antenna}_Pvt_min_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "UTC minute, 0..59",
+          "raw": {
+            "byte": 9,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "sec",
+          "standard_name": "{antenna}_Pvt_sec_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "UTC second, 0..60",
+          "raw": {
+            "byte": 10,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "valid",
+          "standard_name": "{antenna}_Pvt_valid_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Validity flags of date and time",
+          "raw": {
+            "byte": 11,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "tAcc",
+          "standard_name": "{antenna}_Pvt_tAcc_ns",
+          "type": "uint32",
+          "unit": "ns",
+          "description": "Time accuracy estimate",
+          "raw": {
+            "byte": 12,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "nano",
+          "standard_name": "{antenna}_Pvt_nano_ns",
+          "type": "sint32",
+          "unit": "ns",
+          "description": "Fraction of second",
+          "raw": {
+            "byte": 16,
+            "type": "int32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "fixType",
+          "standard_name": "{antenna}_Pvt_fixType_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "0 no fix, 1 dead reckoning, 2 2D, 3 3D, 4 GNSS + dead reckoning, 5 time only",
+          "raw": {
+            "byte": 20,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "flags",
+          "standard_name": "{antenna}_Pvt_flags_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Fix status flags",
+          "raw": {
+            "byte": 21,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "flags2",
+          "standard_name": "{antenna}_Pvt_flags2_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Additional flags",
+          "raw": {
+            "byte": 22,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "numSV",
+          "standard_name": "{antenna}_Pvt_numSV_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Satellites used",
+          "raw": {
+            "byte": 23,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "lon",
+          "standard_name": "{antenna}_Pvt_longitude_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Longitude",
+          "raw": {
+            "byte": 24,
+            "type": "int32_t",
+            "scale": 1e-07
+          }
+        },
+        {
+          "name": "lat",
+          "standard_name": "{antenna}_Pvt_latitude_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Latitude",
+          "raw": {
+            "byte": 28,
+            "type": "int32_t",
+            "scale": 1e-07
+          }
+        },
+        {
+          "name": "height",
+          "standard_name": "{antenna}_Pvt_height_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Height above ellipsoid",
+          "raw": {
+            "byte": 32,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "hMSL",
+          "standard_name": "{antenna}_Pvt_heightMsl_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Height above mean sea level",
+          "raw": {
+            "byte": 36,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "hAcc",
+          "standard_name": "{antenna}_Pvt_hAcc_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Horizontal accuracy estimate",
+          "raw": {
+            "byte": 40,
+            "type": "uint32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "vAcc",
+          "standard_name": "{antenna}_Pvt_vAcc_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Vertical accuracy estimate",
+          "raw": {
+            "byte": 44,
+            "type": "uint32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "velN",
+          "standard_name": "{antenna}_Pvt_velN_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "North velocity",
+          "raw": {
+            "byte": 48,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "velE",
+          "standard_name": "{antenna}_Pvt_velE_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "East velocity",
+          "raw": {
+            "byte": 52,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "velD",
+          "standard_name": "{antenna}_Pvt_velD_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Down velocity",
+          "raw": {
+            "byte": 56,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "gSpeed",
+          "standard_name": "{antenna}_Pvt_groundSpeed_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Ground speed, 2D",
+          "raw": {
+            "byte": 60,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "headMot",
+          "standard_name": "{antenna}_Pvt_headMot_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Heading of motion, 2D",
+          "raw": {
+            "byte": 64,
+            "type": "int32_t",
+            "scale": 1e-05
+          }
+        },
+        {
+          "name": "sAcc",
+          "standard_name": "{antenna}_Pvt_sAcc_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Speed accuracy estimate",
+          "raw": {
+            "byte": 68,
+            "type": "uint32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "headAcc",
+          "standard_name": "{antenna}_Pvt_headAcc_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Heading accuracy estimate",
+          "raw": {
+            "byte": 72,
+            "type": "uint32_t",
+            "scale": 1e-05
+          }
+        },
+        {
+          "name": "pDOP",
+          "standard_name": "{antenna}_Pvt_pDop_U",
+          "type": "double",
+          "unit": "U",
+          "description": "Position DOP",
+          "raw": {
+            "byte": 76,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "headVeh",
+          "standard_name": "{antenna}_Pvt_headVeh_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Heading of vehicle, 2D",
+          "raw": {
+            "byte": 84,
+            "type": "int32_t",
+            "scale": 1e-05
+          }
+        },
+        {
+          "name": "magDec",
+          "standard_name": "{antenna}_Pvt_magDec_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Magnetic declination",
+          "raw": {
+            "byte": 88,
+            "type": "int16_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "magAcc",
+          "standard_name": "{antenna}_Pvt_magAcc_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Magnetic declination accuracy",
+          "raw": {
+            "byte": 90,
+            "type": "uint16_t",
+            "scale": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "name": "HPPOSECEF",
+      "proto": "NAV_HPPOSECEF",
+      "pack_field": "hpposecef",
+      "source": "UBX",
+      "description": "High precision position in ECEF (UBX-NAV-HPPOSECEF)",
+      "fields": [
+        {
+          "name": "version",
+          "standard_name": "{antenna}_Hpposecef_version_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Message version",
+          "raw": {
+            "byte": 0,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Hpposecef_iTOW_ms",
+          "type": "uint32",
+          "unit": "ms",
+          "description": "GPS time of week",
+          "raw": {
+            "byte": 4,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "ecefX",
+          "standard_name": "{antenna}_Hpposecef_ecefX_m",
+          "type": "double",
+          "unit": "m",
+          "description": "ECEF X",
+          "raw": {
+            "byte": 8,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "ecefY",
+          "standard_name": "{antenna}_Hpposecef_ecefY_m",
+          "type": "double",
+          "unit": "m",
+          "description": "ECEF Y",
+          "raw": {
+            "byte": 12,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "ecefZ",
+          "standard_name": "{antenna}_Hpposecef_ecefZ_m",
+          "type": "double",
+          "unit": "m",
+          "description": "ECEF Z",
+          "raw": {
+            "byte": 16,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "ecefXHp",
+          "standard_name": "{antenna}_Hpposecef_ecefXHp_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of ECEF X",
+          "raw": {
+            "byte": 20,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "ecefYHp",
+          "standard_name": "{antenna}_Hpposecef_ecefYHp_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of ECEF Y",
+          "raw": {
+            "byte": 21,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "ecefZHp",
+          "standard_name": "{antenna}_Hpposecef_ecefZHp_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of ECEF Z",
+          "raw": {
+            "byte": 22,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "pAcc",
+          "standard_name": "{antenna}_Hpposecef_pAcc_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Position accuracy estimate",
+          "raw": {
+            "byte": 24,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        }
+      ]
+    },
+    {
+      "name": "HPPOSLLH",
+      "proto": "NAV_HPPOSLLH",
+      "pack_field": "hpposllh",
+      "source": "UBX",
+      "description": "High precision geodetic position (UBX-NAV-HPPOSLLH)",
+      "fields": [
+        {
+          "name": "version",
+          "standard_name": "{antenna}_Hpposllh_version_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Message version",
+          "raw": {
+            "byte": 0,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Hpposllh_iTOW_ms",
+          "type": "uint32",
+          "unit": "ms",
+          "description": "GPS time of week",
+          "raw": {
+            "byte": 4,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "lon",
+          "standard_name": "{antenna}_Hpposllh_longitude_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Longitude",
+          "raw": {
+            "byte": 8,
+            "type": "int32_t",
+            "scale": 1e-07
+          }
+        },
+        {
+          "name": "lat",
+          "standard_name": "{antenna}_Hpposllh_latitude_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Latitude",
+          "raw": {
+            "byte": 12,
+            "type": "int32_t",
+            "scale": 1e-07
+          }
+        },
+        {
+          "name": "height",
+          "standard_name": "{antenna}_Hpposllh_height_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Height above ellipsoid",
+          "raw": {
+            "byte": 16,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "hMSL",
+          "standard_name": "{antenna}_Hpposllh_heightMsl_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Height above mean sea level",
+          "raw": {
+            "byte": 20,
+            "type": "int32_t",
+            "scale": 0.001
+          }
+        },
+        {
+          "name": "lonHp",
+          "standard_name": "{antenna}_Hpposllh_longitudeHp_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "High precision part of longitude",
+          "raw": {
+            "byte": 24,
+            "type": "int8_t",
+            "scale": 1e-09
+          }
+        },
+        {
+          "name": "latHp",
+          "standard_name": "{antenna}_Hpposllh_latitudeHp_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "High precision part of latitude",
+          "raw": {
+            "byte": 25,
+            "type": "int8_t",
+            "scale": 1e-09
+          }
+        },
+        {
+          "name": "heightHp",
+          "standard_name": "{antenna}_Hpposllh_heightHp_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of height",
+          "raw": {
+            "byte": 26,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "hMSLHp",
+          "standard_name": "{antenna}_Hpposllh_heightMslHp_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of hMSL",
+          "raw": {
+            "byte": 27,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "hAcc",
+          "standard_name": "{antenna}_Hpposllh_hAcc_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Horizontal accuracy estimate",
+          "raw": {
+            "byte": 28,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "vAcc",
+          "standard_name": "{antenna}_Hpposllh_vAcc_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Vertical accuracy estimate",
+          "raw": {
+            "byte": 32,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        }
+      ]
+    },
+    {
+      "name": "RELPOSNED",
+      "proto": "NAV_RELPOSNED",
+      "pack_field": "relposned",
+      "source": "UBX",
+      "description": "Position relative to the reference station, NED (UBX-NAV-RELPOSNED)",
+      "fields": [
+        {
+          "name": "version",
+          "standard_name": "{antenna}_Relposned_version_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Message version",
+          "raw": {
+            "byte": 0,
+            "type": "uint8_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "refStationId",
+          "standard_name": "{antenna}_Relposned_refStationId_U",
+          "type": "uint32",
+          "unit": "U",
+          "description": "Reference station id",
+          "raw": {
+            "byte": 2,
+            "type": "uint16_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Relposned_iTOW_ms",
+          "type": "uint64",
+          "unit": "ms",
+          "description": "GPS time of week",
+          "raw": {
+            "byte": 4,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "relPosN",
+          "standard_name": "{antenna}_Relposned_relPosN_m",
+          "type": "double",
+          "unit": "m",
+          "description": "North component of the relative position",
+          "raw": {
+            "byte": 8,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "relPosE",
+          "standard_name": "{antenna}_Relposned_relPosE_m",
+          "type": "double",
+          "unit": "m",
+          "description": "East component of the relative position",
+          "raw": {
+            "byte": 12,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "relPosD",
+          "standard_name": "{antenna}_Relposned_relPosD_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Down component of the relative position",
+          "raw": {
+            "byte": 16,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "relPosLength",
+          "standard_name": "{antenna}_Relposned_relPosLength_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Length of the relative position vector",
+          "raw": {
+            "byte": 20,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "relPosHeading",
+          "standard_name": "{antenna}_Relposned_relPosHeading_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Heading of the relative position vector",
+          "raw": {
+            "byte": 24,
+            "type": "int32_t",
+            "scale": 1e-05
+          }
+        },
+        {
+          "name": "relPosHPN",
+          "standard_name": "{antenna}_Relposned_relPosHpN_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of relPosN",
+          "raw": {
+            "byte": 32,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "relPosHPE",
+          "standard_name": "{antenna}_Relposned_relPosHpE_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of relPosE",
+          "raw": {
+            "byte": 33,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "relPosHPD",
+          "standard_name": "{antenna}_Relposned_relPosHpD_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of relPosD",
+          "raw": {
+            "byte": 34,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "relPosHPLength",
+          "standard_name": "{antenna}_Relposned_relPosHpLength_m",
+          "type": "double",
+          "unit": "m",
+          "description": "High precision part of relPosLength",
+          "raw": {
+            "byte": 35,
+            "type": "int8_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "accN",
+          "standard_name": "{antenna}_Relposned_accN_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Accuracy of relPosN",
+          "raw": {
+            "byte": 36,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "accE",
+          "standard_name": "{antenna}_Relposned_accE_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Accuracy of relPosE",
+          "raw": {
+            "byte": 40,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "accD",
+          "standard_name": "{antenna}_Relposned_accD_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Accuracy of relPosD",
+          "raw": {
+            "byte": 44,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "accLength",
+          "standard_name": "{antenna}_Relposned_accLength_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Accuracy of relPosLength",
+          "raw": {
+            "byte": 48,
+            "type": "uint32_t",
+            "scale": 0.0001
+          }
+        },
+        {
+          "name": "accHeading",
+          "standard_name": "{antenna}_Relposned_accHeading_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Accuracy of relPosHeading",
+          "raw": {
+            "byte": 52,
+            "type": "uint32_t",
+            "scale": 1e-05
+          }
+        },
+        {
+          "name": "flags",
+          "standard_name": "{antenna}_Relposned_flags_U",
+          "type": "uint64",
+          "unit": "U",
+          "description": "Solution flags",
+          "raw": {
+            "byte": 60,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "VELNED",
+      "proto": "NAV_VELNED",
+      "pack_field": "velned",
+      "source": "UBX",
+      "description": "Velocity in NED (UBX-NAV-VELNED)",
+      "fields": [
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Velned_iTOW_ms",
+          "type": "uint32",
+          "unit": "ms",
+          "description": "GPS time of week",
+          "raw": {
+            "byte": 0,
+            "type": "uint32_t",
+            "scale": 1
+          }
+        },
+        {
+          "name": "velN",
+          "standard_name": "{antenna}_Velned_velN_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "North velocity",
+          "raw": {
+            "byte": 4,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "velE",
+          "standard_name": "{antenna}_Velned_velE_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "East velocity",
+          "raw": {
+            "byte": 8,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "velD",
+          "standard_name": "{antenna}_Velned_velD_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Down velocity",
+          "raw": {
+            "byte": 12,
+            "type": "int32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "speed",
+          "standard_name": "{antenna}_Velned_speed_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Speed, 3D",
+          "raw": {
+            "byte": 16,
+            "type": "uint32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "gSpeed",
+          "standard_name": "{antenna}_Velned_groundSpeed_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Ground speed, 2D",
+          "raw": {
+            "byte": 20,
+            "type": "uint32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "heading",
+          "standard_name": "{antenna}_Velned_heading_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Heading of motion, 2D",
+          "raw": {
+            "byte": 24,
+            "type": "int32_t",
+            "scale": 1e-05
+          }
+        },
+        {
+          "name": "sAcc",
+          "standard_name": "{antenna}_Velned_sAcc_mps",
+          "type": "double",
+          "unit": "mps",
+          "description": "Speed accuracy estimate",
+          "raw": {
+            "byte": 28,
+            "type": "uint32_t",
+            "scale": 0.01
+          }
+        },
+        {
+          "name": "cAcc",
+          "standard_name": "{antenna}_Velned_cAcc_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Course accuracy estimate",
+          "raw": {
+            "byte": 32,
+            "type": "uint32_t",
+            "scale": 1e-05
+          }
+        }
+      ]
+    },
+    {
+      "name": "HEADING",
+      "proto": "HEADING",
+      "pack_field": "heading",
+      "source": "telemetry",
+      "description": "Heading between the two antennas, computed by the telemetry",
+      "fields": [
+        {
+          "name": "iTOW",
+          "standard_name": "{antenna}_Heading_iTOW_ms",
+          "type": "uint32",
+          "unit": "ms",
+          "description": "GPS time of week"
+        },
+        {
+          "name": "heading",
+          "standard_name": "{antenna}_Heading_heading_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Heading"
+        },
+        {
+          "name": "heading_stddev",
+          "standard_name": "{antenna}_Heading_headingStddev_deg",
+          "type": "double",
+          "unit": "deg",
+          "description": "Standard deviation of the heading"
+        },
+        {
+          "name": "baseline",
+          "standard_name": "{antenna}_Heading_baseline_m",
+          "type": "double",
+          "unit": "m",
+          "description": "Distance between the antennas"
+        }
+      ]
+    }
+  ]
+}
