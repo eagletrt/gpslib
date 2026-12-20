@@ -85,9 +85,9 @@ message NAV_HPPOSECEF {
   double ecefX = 4;
   double ecefY = 5;
   double ecefZ = 6;
-  int32 ecefXHp = 7;
-  int32 ecefYHp = 8;
-  int32 ecefZHp = 9;
+  double ecefXHp = 7;
+  double ecefYHp = 8;
+  double ecefZHp = 9;
   double pAcc = 10;
 };
 
@@ -99,10 +99,10 @@ message NAV_HPPOSLLH {
   double lat = 5;
   double height = 6;
   double hMSL = 7;
-  int32 lonHp = 8;
-  int32 latHp = 9;
-  int32 heightHp = 10;
-  int32 hMSLHp = 11;
+  double lonHp = 8;
+  double latHp = 9;
+  double heightHp = 10;
+  double hMSLHp = 11;
   double hAcc = 12;
   double vAcc = 13;
 };

@@ -125,8 +125,8 @@ typedef struct gps_nmea_gsa_t {
   FIELD(72, uint32_t, double, "%f", 1e-5, 0, "deg", headAcc)  \
   FIELD(76, uint16_t, double, "%f", 0.01, 0, "", pDOP)        \
   FIELD(84, int32_t, double, "%f", 1e-5, 0, "deg", headVeh)   \
-  FIELD(88, int32_t, double, "%f", 1e-2, 0, "deg", magDec)    \
-  FIELD(90, uint32_t, double, "%f", 1e-2, 0, "deg", magAcc)
+  FIELD(88, int16_t, double, "%f", 1e-2, 0, "deg", magDec)    \
+  FIELD(90, uint16_t, double, "%f", 1e-2, 0, "deg", magAcc)
 
 // FIELD(byte_offset, original_type, struct_type, scale, offset, unit, name)
 #define GPS_UBX_HPPOSECEF_FIELDS                             \

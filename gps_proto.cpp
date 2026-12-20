@@ -328,7 +328,7 @@ void gps_proto_deserialize(gps::GpsPack *proto, network_enums *net_enums,
         proto->relposned(i).acclength());
     (*net_signals)[antenna_name + "_RELPOSNED"]["accHeading"].push(
         proto->relposned(i).accheading());
-    (*net_signals)[antenna_name + "_RELPOSNED"]["flags    "].push(
+    (*net_signals)[antenna_name + "_RELPOSNED"]["flags"].push(
         proto->relposned(i).flags());
   }
   for (int i = 0; i < proto->velned_size(); i++) {
@@ -373,9 +373,9 @@ void gps_serialize_gga(gps::GGA *proto, gps_nmea_gga_t *data) {
   proto->set_timestamp(data->timestamp);
   proto->set_time(data->time);
   proto->set_latitude(data->latitude);
-  // proto->set_north_south(std::string(data->north_south, 1));
+  proto->set_north_south(std::string(1, data->north_south));
   proto->set_longitude(data->longitude);
-  // proto->set_east_ovest(std::string(data->east_ovest, 1));
+  proto->set_east_ovest(std::string(1, data->east_ovest));
   proto->set_fix(data->fix);
   proto->set_satellites(data->satellites);
   proto->set_horizontal_diluition_precision(
@@ -392,7 +392,7 @@ void gps_serialize_vtg(gps::VTG *proto, gps_nmea_vtg_t *data) {
 }
 void gps_serialize_gsa(gps::GSA *proto, gps_nmea_gsa_t *data) {
   proto->set_timestamp(data->timestamp);
-  proto->set_mode(std::string(data->mode, 1));
+  proto->set_mode(std::string(1, data->mode));
   proto->set_position_diluition_precision(data->position_diluition_precision);
   proto->set_horizontal_diluition_precision(
       data->horizontal_diluition_precision);
